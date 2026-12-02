@@ -141,11 +141,11 @@ footer img{display:block;width:56px;height:56px;border-radius:12px;margin:0 auto
       $("live").hidden = true; $("ended").hidden = false; $("mini").hidden = true;
       $("videoBox").textContent = "";
     }
-    var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
     function tick() {
       var s = Math.floor((end.getTime() - Date.now()) / 1000);
       if (s <= 0) { finished(); return false; }
-      $("mt").textContent = p2(Math.floor(s / 3600)) + ":" + p2(Math.floor(s % 3600 / 60)) + ":" + p2(s % 60);
+      var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60);
+      $("mt").textContent = (dd ? dd + "d " : "") + (dd || hh ? hh + "h " : "") + mm + "min";
       return true;
     }
     if (ok) {
@@ -184,7 +184,7 @@ footer img{display:block;width:56px;height:56px;border-radius:12px;margin:0 auto
   var REPLAY_DEADLINE = "2026-12-03T19:00:00-05:00";
   var EVENT_TZ = "America/Bogota";
   var EVENT_TZ_SHORT = "hora Colombia";
-  var VIDEO_EMBED_URL = "";
+  var VIDEO_EMBED_URL = "https://www.youtube.com/embed/As0oNL6Fv6M?rel=0";
   var CALL_URL = "https://calendly.com/marianxaausdgm/30min";
   var CALENDAR_EMBED_URL = "";
   var META_PIXEL_ID = "";
